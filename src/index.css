@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Centralized Breakpoints Reference: 360px (xs) / 480px (sm-phone) / 768px (md) / 1024px (lg) */
+  --breakpoint-xs: 360px;
+}
+
+:root {
+  /* Palette Tokens: Paper / Ink / Dusk */
+  --eq-paper-bg: #fbf6ec;
+  --eq-paper-rgba: rgba(251, 246, 236, 0.94);
+  --eq-paper-warm: #f3ecdd;
+  --eq-paper-edge: #e3d7c1;
+  --eq-ink: #24293d;
+  --eq-ink-muted: #555e70;
+  --eq-ink-border: rgba(36, 41, 61, 0.22);
+  --eq-ink-bleed: rgba(36, 41, 61, 0.14);
+  --eq-dusk-bg: #161d2e;
+  --eq-dusk-rgba: rgba(22, 29, 46, 0.93);
+  --eq-dusk-elevated: #1e283d;
+  --eq-dusk-ink: #f3ede0;
+  --eq-dusk-muted: #c2bdb2;
+  --eq-dusk-border: rgba(243, 237, 224, 0.2);
+  --eq-accent: #0f766e;
+  --eq-accent-hover: #0d625b;
+  --eq-warn: #c2410c;
+
+  /* Spacing Clamp Tokens (360px → 1440px fluid) */
+  --eq-space-xs: clamp(0.25rem, 0.2rem + 0.25vw, 0.45rem);
+  --eq-space-sm: clamp(0.5rem, 0.42rem + 0.4vw, 0.75rem);
+  --eq-space-md: clamp(0.75rem, 0.62rem + 0.6vw, 1.25rem);
+  --eq-space-lg: clamp(1rem, 0.85rem + 0.9vw, 1.75rem);
+  --eq-space-xl: clamp(1.25rem, 1rem + 1.4vw, 2.5rem);
+
+  /* Radius Tokens */
+  --eq-radius-sm: 0.5rem;
+  --eq-radius-md: 0.75rem;
+  --eq-radius-lg: 1rem;
+  --eq-radius-sheet: 1.5rem;
+
+  /* Shadow & Ink-Bleed Tokens */
+  --eq-shadow-paper:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 0 22px rgba(138, 114, 86, 0.14),
+    0 14px 36px rgba(18, 24, 38, 0.18);
+  --eq-shadow-dusk:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 0 26px rgba(6, 10, 22, 0.44),
+    0 16px 40px rgba(4, 8, 18, 0.5);
+
+  /* Watercolor & Atmosphere Tokens */
+  --eq-paper-grain-opacity: 0.12;
+  --eq-film-grain-opacity: 0.04;
+  --eq-wash-edge: rgba(130, 108, 82, 0.24);
+  --eq-fog-color: #e4dfd4;
+
+  /* Safe-area Insets (notch & gesture bar) */
+  --eq-safe-top: env(safe-area-inset-top, 0px);
+  --eq-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --eq-safe-left: env(safe-area-inset-left, 0px);
+  --eq-safe-right: env(safe-area-inset-right, 0px);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    min-width: 320px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: var(--eq-fog-color);
+    color: var(--eq-ink);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--eq-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Safe-area helpers */
+.pt-safe {
+  padding-top: max(var(--eq-space-sm), var(--eq-safe-top));
+}
+.pb-safe {
+  padding-bottom: max(var(--eq-space-sm), var(--eq-safe-bottom));
+}
+.px-safe {
+  padding-left: max(var(--eq-space-sm), var(--eq-safe-left));
+  padding-right: max(var(--eq-space-sm), var(--eq-safe-right));
+}
+
+/* Responsive scrollbars */
+.eq-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+.eq-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.eq-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.eq-scroll::-webkit-scrollbar-thumb {
+  background: rgba(36, 41, 61, 0.22);
+  border-radius: 999px;
+}
+.eq-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(36, 41, 61, 0.38);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Anime watercolor paper surfaces (shared tokens with 3D scene) */
+.vn-paper {
+  background-color: var(--eq-paper-rgba);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.58) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(214, 198, 170, 0.28) 0%, transparent 52%),
+    var(--eq-paper-grain-url, none);
+  background-size: auto, auto, 220px 220px;
+  color: var(--eq-ink);
+  border: 1.5px solid var(--eq-ink-border);
+  box-shadow: var(--eq-shadow-paper);
+}
+
+.vn-paper-dusk {
+  background-color: var(--eq-dusk-rgba);
+  background-image:
+    radial-gradient(circle at 14% 16%, rgba(122, 152, 212, 0.14) 0%, transparent 48%),
+    radial-gradient(circle at 86% 84%, rgba(15, 118, 110, 0.16) 0%, transparent 50%),
+    var(--eq-paper-grain-url, none);
+  background-size: auto, auto, 220px 220px;
+  color: var(--eq-dusk-ink);
+  border: 1.5px solid var(--eq-dusk-border);
+  box-shadow: var(--eq-shadow-dusk);
+}
+
+/* Soft watercolor vignette frame over 3D viewport */
+.eq-watercolor-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0) 54%,
+    var(--eq-wash-edge) 100%
+  );
+}
+
+/* Subtle ink bleed divider */
+.eq-ink-divider {
+  border-color: var(--eq-ink-bleed);
+}
+
+/* Animated film grain layer (0.04 opacity, GPU compositor transform only) */
+@keyframes eq-grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1.5%); }
+  50% { transform: translate(1.5%, -2%); }
+  75% { transform: translate(-1%, -1.5%); }
+}
+
+.eq-animated-grain {
+  inset: -4%;
+  animation: eq-grain-shift 0.55s steps(2, end) infinite;
+  will-change: transform;
+}
+
+/* Transition overlay wash */
+@keyframes eq-wash-fade {
+  0% { opacity: 0; }
+  35% { opacity: 0.92; }
+  65% { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+.eq-transition-wash {
+  animation: eq-wash-fade 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Mobile-first 44px minimum touch hitbox */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-animated-grain,
+  .eq-transition-wash {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

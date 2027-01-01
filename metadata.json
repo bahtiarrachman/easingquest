@@ -1,0 +1,6 @@
+{
+  "name": "EasingQuest",
+  "description": "Kantor virtual bergaya anime visual novel tempat tim staf AI membantu merencanakan, membuat, merevisi, dan mengarsipkan naskah, storyboard, karakter, video berseri, AI influencer, copywriting, situs web, dan web app dengan kendali biaya, baterai token, dan BYOK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
